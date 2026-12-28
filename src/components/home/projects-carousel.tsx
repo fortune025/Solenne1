@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
-import { Scene } from "@/components/art/scene";
+import { ProjectCard } from "@/components/page/project-card";
 import { Arrow } from "@/components/ui/arrow";
 import type { Project } from "@/lib/content/types";
 
@@ -48,23 +47,7 @@ export function ProjectsCarousel({ projects }: { projects: Project[] }) {
       >
         {projects.map((project) => (
           <li key={project.slug} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[31.5%]">
-            <Link href={`/projects/${project.slug}`} className="group block">
-              <div className="relative aspect-4/5 overflow-hidden bg-sand">
-                <div className="absolute inset-0 transition-transform duration-1000 group-hover:scale-[1.03]">
-                  <Scene name={project.scene} />
-                </div>
-                {project.isSample && (
-                  <span className="absolute left-4 top-4 rounded-full bg-paper px-3 py-1 text-sm">
-                    Sample project
-                  </span>
-                )}
-              </div>
-              <h3 className="mt-5 text-heading">{project.title}</h3>
-              <p className="mt-1.5 text-[0.9375rem]">
-                {project.propertyType}, {project.location}
-              </p>
-              <p className="mt-2 max-w-sm text-muted">{project.summary}</p>
-            </Link>
+            <ProjectCard project={project} />
           </li>
         ))}
       </ul>

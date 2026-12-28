@@ -7,10 +7,12 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Wordmark } from "@/components/ui/wordmark";
 import { primaryNav, quoteHref, secondaryNav, site } from "@/config/site";
 
-const linkClass = "py-3 text-[0.9375rem] decoration-1 underline-offset-8 hover:underline";
+const linkClass =
+  "py-3 text-[0.9375rem] decoration-1 underline-offset-8 hover:underline aria-[current=page]:underline";
 
 export function SiteHeader() {
-  const overHero = usePathname() === "/";
+  const pathname = usePathname();
+  const overHero = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
 
@@ -33,7 +35,12 @@ export function SiteHeader() {
       <div className="shell grid h-full grid-cols-[1fr_auto_1fr] items-center gap-4">
         <nav aria-label="Main" className="hidden gap-7 xl:flex">
           {primaryNav.map((item) => (
-            <Link key={item.href} href={item.href} className={linkClass}>
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
+              className={linkClass}
+            >
               {item.label}
             </Link>
           ))}
@@ -53,7 +60,12 @@ export function SiteHeader() {
         <div className="flex items-center justify-end gap-7">
           <nav aria-label="Company" className="hidden gap-7 xl:flex">
             {secondaryNav.map((item) => (
-              <Link key={item.href} href={item.href} className={linkClass}>
+              <Link
+              key={item.href}
+              href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
+              className={linkClass}
+            >
                 {item.label}
               </Link>
             ))}
@@ -90,7 +102,8 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     onClick={closeMenu}
-                    className="block py-2.5 text-title"
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className="block py-2.5 text-title aria-[current=page]:text-amber"
                   >
                     {item.label}
                   </Link>

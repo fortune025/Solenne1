@@ -32,7 +32,7 @@ export default async function HomePage() {
       <Approach />
       <Process />
       <ProjectsCarousel projects={projects} />
-      <FaqList faqs={faqs} />
+      <FaqList faqs={faqs.filter((faq) => faq.featured)} />
       <ClosingCta />
     </>
   );

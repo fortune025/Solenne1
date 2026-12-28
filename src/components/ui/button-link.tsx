@@ -20,10 +20,10 @@ export function ButtonLink({
   return (
     <Link
       href={href}
-      className={`group inline-flex min-h-11 items-center gap-3 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-[0.9375rem] transition-colors ${tones[tone].pill} ${className}`}
+      className={`group inline-flex min-h-11 items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[0.9375rem] sm:whitespace-nowrap transition-colors ${tones[tone].pill} ${className}`}
     >
       {children}
-      <span className={`grid size-8 place-items-center rounded-full ${tones[tone].dot}`}>
+      <span className={`grid size-8 shrink-0 place-items-center rounded-full ${tones[tone].dot}`}>
         <Arrow className="size-3.5 transition-transform group-hover:translate-x-0.5" />
       </span>
     </Link>

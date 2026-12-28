@@ -9,11 +9,15 @@ const steps = [
   ["Support", "Help and any agreed maintenance continue from there."],
 ];
 
-export function Process() {
+export function Process({
+  title = "What happens after you get in touch",
+}: {
+  title?: string;
+}) {
   return (
     <section className="shell section-space">
       <div className="grid gap-6 md:grid-cols-2">
-        <h2 className="max-w-md text-title">What happens after you get in touch</h2>
+        <h2 className="max-w-md text-title">{title}</h2>
         <p className="max-w-md text-muted md:justify-self-end md:text-lg">
           Some projects need a site visit before we can quote accurately. If yours
           does, we&rsquo;ll tell you early.
