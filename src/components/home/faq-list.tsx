@@ -34,7 +34,7 @@ export function FaqList({
   title?: string;
 }) {
   return (
-    <section className="shell grid gap-12 pb-24 md:pb-36 lg:grid-cols-2">
+    <section className="shell grid gap-12 pb-24 pt-4 md:pb-36 lg:grid-cols-2">
       <div>
         <h2 className="max-w-md text-title">{title}</h2>
         <p className="mt-4 text-muted">

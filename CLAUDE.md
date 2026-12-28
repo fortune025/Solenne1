@@ -37,7 +37,9 @@ The staff dashboard is Phase 2 and gets its own plan.
 Tokens are in `src/app/globals.css`.
 
 - **Colour:** `ink` #10253a, `ink-deep` #0a1826, `paper` #fafaf7, `sand` #e5e0d6. `amber` #e9a23b is for small accents only, never text on a light background.
-- **Type:** Commissioner, regular weight, with its flare axis raised for headings. Sizes: `text-display`, `text-title`, `text-heading`.
+- **Type:** Commissioner, regular weight, with its flare axis raised for headings. Sizes: `text-hero` (homepage hero only), `text-display` (inner page titles), `text-title`, `text-heading`. Only the hero is loud.
+- **Glass:** the `glass` utility gives frosted panels for menus and labels over images. These have rounded corners.
+- **Legora audit (December 2026):** it is built in Framer (Motion inside). Its feel comes from a scroll-controlled film, glass labels, a word-by-word hero fade and otherwise still sections. No GSAP, Lenis or Three.js needed. A day-to-night film is the next step, once the user approves its cost.
 - **Shape:** pill buttons with a circled arrow, square-cornered images, thin rules, no shadows.
 - **Motion:** 500ms, `cubic-bezier(0.625, 0.05, 0, 1)`. No scroll hijacking. Always provide a reduced-motion version.
 - **Hero:** keep the dark gradient so text is readable over any footage.

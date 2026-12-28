@@ -20,11 +20,11 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <section className="shell grid gap-8 py-20 md:py-32 lg:grid-cols-[1.6fr_1fr] lg:items-end">
-        <p className="max-w-[20ch] text-balance text-display">
+      <section className="shell py-24 text-center md:py-40">
+        <p className="mx-auto max-w-[30ch] text-balance text-title">
           We begin with how you use power, then build the system around it.
         </p>
-        <p className="max-w-md text-lg text-muted">
+        <p className="mx-auto mt-5 max-w-md text-balance text-muted">
           {site.name} assesses, designs, installs and looks after solar systems for homes and
           businesses in Nigeria.
         </p>

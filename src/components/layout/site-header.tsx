@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { NavMenu, type NavMenuItem } from "./nav-menu";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Wordmark } from "@/components/ui/wordmark";
 import { primaryNav, quoteHref, secondaryNav, site } from "@/config/site";
@@ -10,7 +11,10 @@ import { primaryNav, quoteHref, secondaryNav, site } from "@/config/site";
 const linkClass =
   "py-3 text-[0.9375rem] decoration-1 underline-offset-8 hover:underline aria-[current=page]:underline";
 
-export function SiteHeader() {
+/** Menu entries, keyed by the address of the navigation link they replace. */
+export type NavMenus = Record<string, NavMenuItem[]>;
+
+export function SiteHeader({ menus }: { menus: NavMenus }) {
   const pathname = usePathname();
   const overHero = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
@@ -33,16 +37,9 @@ export function SiteHeader() {
       }`}
     >
       <div className="shell grid h-full grid-cols-[1fr_auto_1fr] items-center gap-4">
-        <nav aria-label="Main" className="hidden gap-7 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
           {primaryNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
-              className={linkClass}
-            >
-              {item.label}
-            </Link>
+            <NavItem key={item.href} item={item} menu={menus[item.href]} pathname={pathname} />
           ))}
         </nav>
         <button
@@ -58,16 +55,15 @@ export function SiteHeader() {
         </Link>
 
         <div className="flex items-center justify-end gap-7">
-          <nav aria-label="Company" className="hidden gap-7 xl:flex">
+          <nav aria-label="Company" className="hidden items-center gap-7 xl:flex">
             {secondaryNav.map((item) => (
-              <Link
-              key={item.href}
-              href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
-              className={linkClass}
-            >
-                {item.label}
-              </Link>
+              <NavItem
+                key={item.href}
+                item={item}
+                menu={menus[item.href]}
+                pathname={pathname}
+                align="right"
+              />
             ))}
           </nav>
           <ButtonLink
@@ -119,5 +115,37 @@ export function SiteHeader() {
         </div>
       </dialog>
     </header>
+  );
+}
+
+function NavItem({
+  item,
+  menu,
+  pathname,
+  align,
+}: {
+  item: NavMenuItem;
+  menu?: NavMenuItem[];
+  pathname: string;
+  align?: "left" | "right";
+}) {
+  if (menu) {
+    return (
+      <NavMenu
+        label={item.label}
+        items={menu}
+        active={menu.some(({ href }) => href === pathname)}
+        align={align}
+      />
+    );
+  }
+  return (
+    <Link
+      href={item.href}
+      aria-current={pathname === item.href ? "page" : undefined}
+      className={linkClass}
+    >
+      {item.label}
+    </Link>
   );
 }

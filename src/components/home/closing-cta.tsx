@@ -28,8 +28,8 @@ export function ClosingCta({
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-ink-deep to-transparent" />
       </div>
       <div className="shell relative pb-16 max-lg:-mt-10 lg:pb-24 lg:pt-32">
-        <h2 className="max-w-[15ch] text-display">{title}</h2>
-        <p className="mt-6 max-w-md text-lg text-paper/85">{text}</p>
+        <h2 className="max-w-[18ch] text-title">{title}</h2>
+        <p className="mt-4 max-w-md text-paper/85">{text}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           {links.map((link) => (
             <ButtonLink key={link.href} href={link.href} tone="paper">

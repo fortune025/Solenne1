@@ -108,7 +108,7 @@ export function AfterDark() {
             {loads.map((load) => (
               <label
                 key={load.id}
-                className="group flex min-h-14 cursor-pointer items-center gap-4 justify-self-start text-[clamp(1.75rem,4.4vw,4rem)] leading-tight text-paper/55 transition-colors hover:text-paper/80 has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-paper md:gap-6"
+                className="group flex min-h-14 cursor-pointer items-center gap-4 justify-self-start text-[clamp(1.75rem,3.4vw,3rem)] leading-tight text-paper/55 transition-colors hover:text-paper/80 has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-paper md:gap-6"
               >
                 <input
                   type="checkbox"
