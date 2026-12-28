@@ -1,4 +1,4 @@
-import { Approach } from "@/components/home/approach";
+import { AfterDark } from "@/components/home/after-dark";
 import { ClosingCta } from "@/components/home/closing-cta";
 import { DayCycle } from "@/components/home/day-cycle";
 import { FaqList } from "@/components/home/faq-list";
@@ -20,18 +20,22 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <section className="shell section-space">
-        <p className="max-w-[34ch] text-title">
-          {site.name} assesses, designs, installs and looks after solar systems. We
-          begin with how you use power, then build the system around it.
+      <section className="shell grid gap-8 py-20 md:py-32 lg:grid-cols-[1.6fr_1fr] lg:items-end">
+        <p className="max-w-[20ch] text-balance text-display">
+          We begin with how you use power, then build the system around it.
+        </p>
+        <p className="max-w-md text-lg text-muted">
+          {site.name} assesses, designs, installs and looks after solar systems for homes and
+          businesses in Nigeria.
         </p>
       </section>
       <Pathways />
       <DayCycle />
+      <AfterDark />
       <ServicesList services={services} />
-      <Approach />
-      <Process />
-      <ProjectsCarousel projects={projects} />
+      <Process title="Dependable power is designed long before it’s installed" />
+      {/* The duplex has already filled the day-to-night section. */}
+      <ProjectsCarousel projects={projects.filter((project) => project.scene !== "home")} />
       <FaqList faqs={faqs.filter((faq) => faq.featured)} />
       <ClosingCta />
     </>

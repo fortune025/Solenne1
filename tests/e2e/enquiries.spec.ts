@@ -24,13 +24,25 @@ test("a homeowner goes from the homepage to the end of the form", async ({ page 
   await expect(page.getByText("Choose the state the property is in.")).toBeVisible();
   await expect(page.getByLabel("State")).toBeFocused();
   await page.getByLabel("State").selectOption("Lagos");
-  await page.getByText("Fridge or freezer").click();
+  await page.locator("form").getByText("Fridge or freezer").click();
   await button(page, "Continue").click();
   await button(page, "Back").click();
   await expect(page.getByLabel("State")).toHaveValue("Lagos");
-  await expect(page.getByLabel("Fridge or freezer")).toBeChecked();
+  await expect(page.locator("form").getByLabel("Fridge or freezer")).toBeChecked();
   await button(page, "Continue").click();
   await finish(page);
+});
+
+test("after-dark choices on the homepage reach the quote form", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("TV and internet", { exact: true }).click();
+  await page.getByText("Water pump", { exact: true }).click();
+  await page.getByRole("link", { name: "Get a quote for this home" }).click();
+  const form = page.locator("form");
+  await expect(form.getByLabel("Fridge or freezer")).toBeChecked();
+  await expect(form.getByLabel("Water pump")).toBeChecked();
+  await expect(form.getByLabel("TV and internet")).not.toBeChecked();
+  await expect(form.getByLabel("Air conditioning")).not.toBeChecked();
 });
 
 test("a business is asked business questions only", async ({ page }) => {

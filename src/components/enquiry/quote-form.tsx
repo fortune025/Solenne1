@@ -77,24 +77,46 @@ export function QuoteAside({ step, children }: { step?: number; children?: React
 }
 
 export function QuoteForm(settings: FormSettings) {
-  const type = useSearchParams().get("type");
+  const search = useSearchParams();
+  const type = search.get("type");
   const [finished, setFinished] = useFinished();
   if (finished) return <Confirmation result={finished} onRestart={() => setFinished(null)} />;
   const initial = isCategory(type) ? type : "";
-  return <QuoteSteps key={initial} initial={initial} settings={settings} onFinished={setFinished} />;
+  const run = search.get("run") ?? "";
+  return (
+    <QuoteSteps
+      key={`${initial}/${run}`}
+      initial={initial}
+      appliances={knownAppliances(run)}
+      settings={settings}
+      onFinished={setFinished}
+    />
+  );
 }
+
+/** The homepage's after-dark section passes on what was chosen. */
+const knownAppliances = (run: string) => {
+  const options = questions.residential.find(({ id }) => id === "appliances")?.options ?? [];
+  return options.map(({ value }) => value).filter((value) => run.split(",").includes(value));
+};
 
 function QuoteSteps({
   initial,
+  appliances,
   settings,
   onFinished,
 }: {
   initial: EnquiryType | "";
+  appliances: string[];
   settings: FormSettings;
   onFinished: (result: Finished) => void;
 }) {
   const [step, setStep] = useState(initial ? 1 : 0);
-  const { form, send, spamCheck } = useEnquiry(emptyValues("quote", initial), settings, onFinished);
+  const [defaults] = useState(() => {
+    const values = emptyValues("quote", initial);
+    return { ...values, details: { ...values.details, appliances } };
+  });
+  const { form, send, spamCheck } = useEnquiry(defaults, settings, onFinished);
   const chosen = useWatch({ control: form.control, name: "category" });
   const customerType = useWatch({ control: form.control, name: "customerType" });
   const category = isCategory(chosen) ? chosen : null;

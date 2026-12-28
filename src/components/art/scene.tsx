@@ -19,14 +19,22 @@ const scenes: Record<SceneName, { image: StaticImageData; position: string }> = 
 };
 
 /** Fills its positioned parent with a photo. Only the main home has a night version. */
-export function Scene({ name, atNight = false }: { name: SceneName; atNight?: boolean }) {
+export function Scene({
+  name,
+  atNight = false,
+  sizes = "100vw",
+}: {
+  name: SceneName;
+  atNight?: boolean;
+  sizes?: string;
+}) {
   const { image, position } = scenes[name];
   return (
     <Image
       src={atNight && name === "home" ? night : image}
       alt=""
       fill
-      sizes="100vw"
+      sizes={sizes}
       style={{ objectPosition: position }}
       className="object-cover"
     />

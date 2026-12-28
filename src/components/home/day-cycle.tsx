@@ -1,8 +1,8 @@
 "use client";
 
-import { transform, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { transform, useMotionValueEvent, useScroll } from "motion/react";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import dawn from "../../../public/media/home/dawn.jpg";
 import dusk from "../../../public/media/home/dusk.jpg";
 import midday from "../../../public/media/home/midday.jpg";
@@ -52,11 +52,19 @@ const sceneLabel = "Aerial view of a two-storey Nigerian home with solar panels 
 const caveat =
   "An illustration of a typical day. Actual backup depends on your loads, system size, weather and site.";
 
+const motionQuery = "(prefers-reduced-motion: reduce)";
+const prefersLessMotion = () => window.matchMedia(motionQuery).matches;
+const watchMotion = (onChange: () => void) => {
+  const query = window.matchMedia(motionQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+
 export function DayCycle() {
   const section = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useSyncExternalStore(watchMotion, prefersLessMotion, () => false);
   const { scrollYProgress } = useScroll({
     target: section,
     offset: ["start start", "end end"],

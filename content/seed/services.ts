@@ -149,7 +149,7 @@ export const services: Service[] = [
       "A review of your loads and site, with a clear recommendation you can act on.",
     intro:
       "Start here if you're comparing options, planning a building or unsure what size you need. The aim is a recommendation you understand well enough to question.",
-    scene: "office",
+    scene: "bungalow",
     scope: [
       "Customer requirements gathering",
       "Appliance and load review",

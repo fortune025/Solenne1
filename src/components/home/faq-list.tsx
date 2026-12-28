@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Faq } from "@/lib/content/types";
 
 /** Opening one answer closes the others that share the same group name. */
@@ -34,7 +35,14 @@ export function FaqList({
 }) {
   return (
     <section className="shell grid gap-12 pb-24 md:pb-36 lg:grid-cols-2">
-      <h2 className="max-w-md text-title">{title}</h2>
+      <div>
+        <h2 className="max-w-md text-title">{title}</h2>
+        <p className="mt-4 text-muted">
+          <Link href="/faq" className="text-text underline underline-offset-4">
+            Read all the questions
+          </Link>
+        </p>
+      </div>
       <FaqItems faqs={faqs} group="faq" />
     </section>
   );

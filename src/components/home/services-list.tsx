@@ -1,27 +1,54 @@
+"use client";
+
 import Link from "next/link";
-import { Arrow } from "@/components/ui/arrow";
+import { useState } from "react";
+import { Scene } from "@/components/art/scene";
 import type { Service } from "@/lib/content/types";
 
+/** Pointing at a service shows its picture. Small screens get a thumbnail each. */
 export function ServicesList({ services }: { services: Service[] }) {
+  const [active, setActive] = useState(0);
   return (
     <section className="shell section-space">
-      <h2 className="max-w-xl text-title">Everything from the first load check to long-term care</h2>
-      <ul className="mt-12 border-b border-line md:mt-20">
-        {services.map((service) => (
-          <li key={service.slug} className="border-t border-line">
-            <Link
-              href={service.href}
-              className="group grid gap-x-8 gap-y-2 py-7 transition-colors hover:text-ink md:grid-cols-[1.1fr_1fr_auto] md:items-center md:py-9"
+      <h2 className="max-w-2xl text-title">Everything from the first load check to long-term care</h2>
+      <div className="mt-10 grid gap-x-16 lg:mt-16 lg:grid-cols-[1fr_1.15fr]">
+        <ul className="space-y-8 lg:space-y-0">
+          {services.map((service, i) => (
+            <li key={service.slug}>
+              <Link
+                href={service.href}
+                onPointerEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                className="group flex gap-5 lg:block lg:py-5"
+              >
+                <span className="relative size-22 shrink-0 overflow-hidden bg-sand lg:hidden">
+                  <Scene name={service.scene} sizes="180px" />
+                </span>
+                <span className="block">
+                  <span
+                    className={`block text-heading transition-colors lg:text-title ${
+                      i === active ? "" : "lg:text-muted"
+                    }`}
+                  >
+                    {service.title}
+                  </span>
+                  <span className="mt-1.5 block max-w-md text-muted">{service.summary}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div aria-hidden="true" className="relative min-h-150 overflow-hidden bg-sand max-lg:hidden">
+          {services.map((service, i) => (
+            <div
+              key={service.slug}
+              className={`absolute inset-0 transition-opacity ${i === active ? "" : "opacity-0"}`}
             >
-              <h3 className="text-heading transition-transform md:group-hover:translate-x-3">
-                {service.title}
-              </h3>
-              <p className="max-w-lg text-muted">{service.summary}</p>
-              <Arrow className="hidden size-5 md:block" />
-            </Link>
-          </li>
-        ))}
-      </ul>
+              <Scene name={service.scene} sizes="75vw" />
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

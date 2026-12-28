@@ -29,6 +29,7 @@ The staff dashboard is Phase 2 and gets its own plan.
 - **Style reference:** legora.com for layout, spacing and restraint. Never copy its text, logo, fonts, images or green palette.
 - **Showpiece:** one Nigerian home from dawn to night, controlled by scroll.
 - **Content editing** will happen in Sanity Studio at `/studio`. Phase 2's `/admin` is for enquiries only.
+- **Homepage below the hero (redesigned December 2026):** full-width photo pairs, one interactive section (`after-dark.tsx`, whose choices carry into the quote form through `?run=`) and a two-part process. The user rejected a chart-style version of that section, so avoid anything that looks like a dashboard.
 - **Native `<details>` and `<dialog>`** are used for the FAQ and mobile menu. The forms use native inputs too, so shadcn/ui isn't needed.
 
 ## Visual system

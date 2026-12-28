@@ -8,7 +8,7 @@ const paths = [
     text: "Know which appliances you can run, for how long, and what it takes to get there.",
     action: "Explore home solar",
     href: "/services/residential",
-    scene: "home",
+    scene: "bungalow",
   },
   {
     title: "For your business",
@@ -19,22 +19,32 @@ const paths = [
   },
 ] as const;
 
+/** Two photographs that meet in the middle and run to the edges of the page. */
 export function Pathways() {
   return (
-    <section aria-label="Choose your path" className="shell grid gap-x-5 gap-y-14 pb-24 md:grid-cols-2 md:pb-36">
+    <section aria-label="Choose your path" className="grid md:grid-cols-2">
       {paths.map((path) => (
-        <Link key={path.href} href={path.href} className="group block">
-          <div className="relative aspect-4/3 overflow-hidden bg-sand">
-            <div className="absolute inset-0 transition-transform duration-1000 group-hover:scale-[1.03]">
-              <Scene name={path.scene} />
-            </div>
+        <Link
+          key={path.href}
+          href={path.href}
+          className="group relative flex h-[76svh] max-h-200 min-h-115 items-end overflow-hidden bg-ink-deep text-paper focus-visible:-outline-offset-4"
+        >
+          <div className="absolute inset-0 transition-transform duration-1000 group-hover:scale-[1.03]">
+            <Scene name={path.scene} sizes="(min-width: 768px) 60vw, 140vw" />
           </div>
-          <h2 className="mt-6 text-title">{path.title}</h2>
-          <p className="mt-3 max-w-md text-muted">{path.text}</p>
-          <p className="mt-5 flex items-center gap-3">
-            <span className="underline decoration-1 underline-offset-6">{path.action}</span>
-            <Arrow className="size-4 transition-transform group-hover:translate-x-1" />
-          </p>
+          <div className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-ink-deep/95 via-ink-deep/65 via-45% to-transparent" />
+          <div className="relative grid w-full gap-x-10 gap-y-5 px-[clamp(1.25rem,2.2vw,2.25rem)] pb-9 lg:grid-cols-[1fr_auto] lg:items-end lg:pb-12">
+            <div>
+              <h2 className="text-title">{path.title}</h2>
+              <p className="mt-2 max-w-sm text-paper/85">{path.text}</p>
+            </div>
+            <p className="flex items-center gap-4">
+              <span className="underline-offset-6 group-hover:underline">{path.action}</span>
+              <span className="grid size-11 place-items-center rounded-full bg-paper text-ink">
+                <Arrow className="size-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </p>
+          </div>
         </Link>
       ))}
     </section>
