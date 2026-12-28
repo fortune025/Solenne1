@@ -80,8 +80,9 @@ Tokens are in `src/app/globals.css`.
 
 ## Hosting
 
-- Live on Vercel since 28 December 2026: https://solenne-virid.vercel.app (project `solenne`). It runs in preview mode with no keys, and `noindex`.
-- Not connected to GitHub, so pushing doesn't update it. Deploy with `npx vercel@latest deploy --prod`, only when the user asks. Don't use the old global `vercel` 37.
+- Live on Vercel since 28 December 2026: https://solenne-omega.vercel.app, project `solenne` in the team **fortune's projects** (the user chose it; `.vercel/project.json` holds the link). It runs in preview mode with no keys, and `noindex`.
+- An older copy is at https://solenne-virid.vercel.app in the user's other Vercel account. Don't deploy there. Ask before deleting it.
+- Connected to GitHub (`fortune025/Solenne1`), so **pushing to `main` updates the live site**. Run every check first, and ask before pushing. For a manual deploy use `npx vercel@latest deploy --prod`, not the old global `vercel` 37.
 - `vercel link` rewrites `.gitignore` and creates `.env.local`; check both afterwards.
 - Keys for the live site go in Vercel's project settings, then redeploy.
 
