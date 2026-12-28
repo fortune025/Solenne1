@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #10253a;
+  --color-ink-deep: #0a1826;
+  --color-amber: #e9a23b;
+  --color-paper: #fafaf7;
+  --color-sand: #e5e0d6;
+  --color-text: #0e1114;
+  --color-muted: #5f5c55;
+  --color-line: #d3cec3;
+
+  --text-display: clamp(2.25rem, 1.35rem + 3.6vw, 4rem);
+  --text-display--line-height: 1.05;
+  --text-title: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --text-title--line-height: 1.12;
+  --text-heading: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-heading--line-height: 1.25;
+
+  --ease-soft: cubic-bezier(0.625, 0.05, 0, 1);
+  --default-transition-duration: 500ms;
+  --default-transition-timing-function: var(--ease-soft);
+}
+
+@theme inline {
+  --font-sans: var(--font-commissioner), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-text);
+    font-variation-settings: "FLAR" 35;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+    text-wrap: balance;
+    font-variation-settings: "FLAR" 100;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 2.2vw, 2.25rem);
+}
+
+@utility section-space {
+  padding-block: clamp(5rem, 9vw, 9rem);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
