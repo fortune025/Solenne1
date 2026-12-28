@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ContactForm } from "@/components/enquiry/contact-form";
 import { PageIntro } from "@/components/page/page-intro";
 import { Arrow } from "@/components/ui/arrow";
 import { quoteHref, site } from "@/config/site";
+import { enquiryConfig, isPreview } from "@/lib/enquiries/config";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -13,7 +15,6 @@ const routes = [
   { title: "Solar for a home", text: "Quotes for new systems and backup.", type: "residential" },
   { title: "Solar for a business", text: "Assessments and project consultations.", type: "commercial" },
   { title: "Help with an existing system", text: "Inspections, faults and maintenance.", type: "maintenance" },
-  { title: "Something else", text: "Any other question.", type: "other" },
 ];
 
 export default function ContactPage() {
@@ -34,7 +35,7 @@ export default function ContactPage() {
     <>
       <PageIntro
         title="What can we help you with?"
-        text="Choose the closest match, and we'll ask only the questions that apply."
+        text="Choose the closest match for a quote, or send us a message below."
       />
       <ul className="shell pb-24 md:pb-36">
         {routes.map((route) => (
@@ -52,6 +53,9 @@ export default function ContactPage() {
           </li>
         ))}
       </ul>
+      <section className="shell pb-24 md:pb-36">
+        <ContactForm siteKey={enquiryConfig().turnstileSiteKey} preview={isPreview()} />
+      </section>
       {details.length > 0 && (
         <section className="bg-sand">
           <div className="shell section-space grid gap-10 lg:grid-cols-2">

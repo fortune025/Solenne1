@@ -9,6 +9,7 @@
   --color-text: #0e1114;
   --color-muted: #5f5c55;
   --color-line: #d3cec3;
+  --color-error: #a32a1c;
 
   --text-display: clamp(2.25rem, 1.35rem + 3.6vw, 4rem);
   --text-display--line-height: 1.05;

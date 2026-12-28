@@ -3,6 +3,8 @@ const name = "Solenne";
 
 export const site = {
   name,
+  /** Starts every enquiry reference, such as SOL-7K4M9Q. */
+  referencePrefix: "SOL",
   tagline: "Power you can depend on.",
   description:
     "Solar assessment, design, installation and support for homes and businesses in Nigeria.",
