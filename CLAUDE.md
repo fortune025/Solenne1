@@ -78,6 +78,13 @@ Tokens are in `src/app/globals.css`.
 - The site key and preview state are fixed at build time, so rebuild after changing keys.
 - The customer's email never repeats what they typed, so the form can't be used to send spam. Logs hold references only.
 
+## Hosting
+
+- Live on Vercel since 28 December 2026: https://solenne-virid.vercel.app (project `solenne`). It runs in preview mode with no keys, and `noindex`.
+- Not connected to GitHub, so pushing doesn't update it. Deploy with `npx vercel@latest deploy --prod`, only when the user asks. Don't use the old global `vercel` 37.
+- `vercel link` rewrites `.gitignore` and creates `.env.local`; check both afterwards.
+- Keys for the live site go in Vercel's project settings, then redeploy.
+
 ## Working here
 
 - Dev server: `npm run dev`, port 3000
