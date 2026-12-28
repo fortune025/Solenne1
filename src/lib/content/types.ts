@@ -1,4 +1,4 @@
-export type SceneName = "home" | "home-dusk" | "office" | "warehouse" | "battery";
+export type SceneName = "home" | "home-dusk" | "office" | "warehouse" | "battery" | "bungalow";
 
 /** Used in quote links and, later, by the enquiry form. */
 export type EnquiryType =

@@ -174,7 +174,7 @@ export const projects: Project[] = [
     propertyType: "Three-bedroom bungalow",
     summary:
       "A modest starting system, with room to add panels and storage as needs change.",
-    scene: "battery",
+    scene: "bungalow",
     isSample: true,
     challenge:
       "The owners want dependable lights, fans and refrigeration, and would rather start small than wait until they can afford a full system.",
