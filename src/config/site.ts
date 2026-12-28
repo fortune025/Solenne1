@@ -1,6 +1,11 @@
 /** Single source for the temporary brand name and all company details. */
 const name = "Solenne";
 
+/** Vercel provides its public address, without https, when it builds the site. */
+const hostedUrl =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL &&
+  `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+
 export const site = {
   name,
   /** Starts every enquiry reference, such as SOL-7K4M9Q. */
@@ -18,7 +23,7 @@ export const site = {
   },
   /** While false, search engines are asked not to index the site. */
   isLive: process.env.SITE_IS_LIVE === "true",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL || hostedUrl || "http://localhost:3000",
   demoNotice:
     `${name} is a fictional company, created as a portfolio project. Projects shown are samples.`,
 };
