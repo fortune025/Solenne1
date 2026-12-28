@@ -18,7 +18,7 @@ Marketing website for a **fictional** Nigerian solar company, built as a portfol
 | 3. Inner pages | Done |
 | 4. Quote form, contact form, Supabase, Turnstile, Resend | **On hold** |
 | 5. Sanity content and Studio | Not started |
-| 6. Real video and images | Started: 720p test film in the hero. Day-to-night section still uses drawings |
+| 6. Real video and images | Started: 720p film in the hero (user is keeping 720p for now) and the user's four photos in the day-to-night section. Office, warehouse and battery scenes still use drawings |
 | 7. SEO, accessibility, performance, full tests | Not started |
 
 The staff dashboard is Phase 2 and gets its own plan.
@@ -41,12 +41,14 @@ Tokens are in `src/app/globals.css`.
 - **Motion:** 500ms, `cubic-bezier(0.625, 0.05, 0, 1)`. No scroll hijacking. Always provide a reduced-motion version.
 - **Hero:** keep the dark gradient so text is readable over any footage.
 
-Except for the hero film, all artwork (`src/components/art/`) is a temporary drawing. In the final day-to-night footage the house sits right of centre, because captions cover the left.
+Artwork in `src/components/art/` is temporary drawings, still used for the office, warehouse and battery scenes. Home scenes use the photos, except the Enugu bungalow, which needs its own image because the photos show a two-storey house. In the final day-to-night footage the house sits right of centre, because captions cover the left.
 
 ## Media
 
 - **Hero film:** a drone shot over an industrial rooftop in Nigeria, from the user's own script. Made with Seedance 2.6 in Leonardo (`bytedance/seedance-2.6`, 10s, audio off).
 - Masters live in `media-source/` (not in git). Rebuild the web files with `node scripts/build-hero-media.mjs <master> [desktopHeight]`. The end dissolves into the opening so it loops.
+- **Day-to-night photos:** `public/media/home/{dawn,midday,dusk,night}.jpg`, made by the user in Nano Banana, 1344x756. They line up pixel for pixel, so the section crossfades them. Any replacement must keep the same framing.
+- **Image mood:** aerial drone view, hazy and muted like the hero. The user rejected an eye-level house with a pink sky.
 - **Credits:** 10s costs 3,100 at 720p, 7,650 at 1080p and 12,300 at 4K (December 2026). Always state the cost and get the user's OK before generating.
 
 ## Content rules

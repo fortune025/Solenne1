@@ -36,7 +36,7 @@ export function ClosingCta({
           </div>
         </div>
         <div className="relative min-h-80 overflow-hidden md:min-h-130">
-          <Scene name={scene} stage="night" />
+          <Scene name={scene} atNight />
         </div>
       </div>
     </section>

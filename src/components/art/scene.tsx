@@ -1,6 +1,8 @@
+import Image from "next/image";
 import type { SceneName } from "@/lib/content/types";
-import { stageStyle, type Stage } from "./house-palette";
-import { HouseScene } from "./house-scene";
+import dusk from "../../../public/media/home/dusk.jpg";
+import midday from "../../../public/media/home/midday.jpg";
+import night from "../../../public/media/home/night.jpg";
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
@@ -77,17 +79,17 @@ function Battery() {
 
 const drawings = { office: Office, warehouse: Warehouse, battery: Battery };
 
-/** Fills its positioned parent with temporary artwork. */
-export function Scene({ name, stage }: { name: SceneName; stage?: Stage }) {
+/** Fills its positioned parent. Homes are photos, the rest is temporary artwork. */
+export function Scene({ name, atNight = false }: { name: SceneName; atNight?: boolean }) {
   if (name === "home" || name === "home-dusk") {
     return (
-      <div
-        className="absolute inset-0 overflow-hidden"
-        style={stageStyle(stage ?? (name === "home" ? "midday" : "dusk"))}
-      >
-        {/* The house sits right of centre, so portrait crops shift it back. */}
-        <HouseScene className="absolute inset-y-0 left-[-60%] h-full w-[160%] max-w-none" />
-      </div>
+      <Image
+        src={atNight ? night : name === "home" ? midday : dusk}
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover object-[72%_35%]"
+      />
     );
   }
   const Drawing = drawings[name];
